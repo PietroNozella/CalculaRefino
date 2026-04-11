@@ -1,0 +1,103 @@
+{
+  "_comment": "Dados manuais extraídos da planilha. Edite os preços aqui antes de rodar os cálculos.",
+
+  "config": {
+    "cityReturnRate": 0.247,
+    "marketTaxRate": 0.9985,
+    "foodCosts": {
+      "T3": 0.8,
+      "T4": 1.86,
+      "T5": 3.73,
+      "T4.1": 3.73,
+      "T5.1": 7.2
+    }
+  },
+
+  "precos": {
+    "fibra": {
+      "T2": { "Thetford": { "compra": 25,  "venda": 0 } },
+      "T3": { "Thetford": { "compra": 52,  "venda": 0 } },
+      "T4": { "Thetford": { "compra": 66,  "venda": 0 } },
+      "T4.1": { "Lymhurst": { "compra": 179, "venda": 0 } },
+      "T5": { "Thetford": { "compra": 335, "venda": 0 } },
+      "T5.1": { "Lymhurst": { "compra": 597, "venda": 0 } }
+    },
+    "pelego": {
+      "T2": { "Lymhurst": { "compra": 0, "venda": 0 } },
+      "T3": { "Lymhurst": { "compra": 0, "venda": 0 } },
+      "T4": { "Lymhurst": { "compra": 0, "venda": 0 } },
+      "T4.1": { "Lymhurst": { "compra": 0, "venda": 0 } },
+      "T5": { "Lymhurst": { "compra": 0, "venda": 0 } },
+      "T5.1": { "Lymhurst": { "compra": 0, "venda": 0 } }
+    }
+  },
+
+  "vendas": {
+    "tecido": {
+      "T4":   { "Thetford": { "venda": 193  } },
+      "T4.1": { "Lymhurst": { "venda": 339  } },
+      "T5":   { "Thetford": { "venda": 855  } },
+      "T5.1": { "Lymhurst": { "venda": 1581 } }
+    },
+    "couro": {
+      "T4":   { "Lymhurst": { "venda": 350 } },
+      "T4.1": { "Lymhurst": { "venda": 0   } },
+      "T5":   { "Lymhurst": { "venda": 0   } },
+      "T5.1": { "Lymhurst": { "venda": 0   } }
+    }
+  },
+
+  "sessoes": [
+    {
+      "id": "fibra-t4-thetford",
+      "label": "Fibra T4 → Tecido T4 (Thetford)",
+      "targetTier": "T4",
+      "rawResource": "fibra",
+      "refinedResource": "tecido",
+      "buyCity": "Thetford",
+      "sellCity": "Thetford",
+      "quantity": 100,
+      "sellPrice": 193,
+      "rawPrices": {
+        "T2": 25,
+        "T3": 52,
+        "T4": 66
+      }
+    },
+    {
+      "id": "fibra-t41-lymhurst",
+      "label": "Fibra T4.1 → Tecido T4.1 (Lymhurst)",
+      "targetTier": "T4.1",
+      "rawResource": "fibra",
+      "refinedResource": "tecido",
+      "buyCity": "Lymhurst",
+      "sellCity": "Lymhurst",
+      "quantity": 100,
+      "sellPrice": 339,
+      "rawPrices": {
+        "T2": 25,
+        "T3": 52,
+        "T4": 66,
+        "T4.1": 179
+      }
+    },
+    {
+      "id": "fibra-t51-lymhurst",
+      "label": "Fibra T5.1 → Tecido T5.1 (Lymhurst)",
+      "targetTier": "T5.1",
+      "rawResource": "fibra",
+      "refinedResource": "tecido",
+      "buyCity": "Lymhurst",
+      "sellCity": "Lymhurst",
+      "quantity": 100,
+      "sellPrice": 1581,
+      "rawPrices": {
+        "T2": 25,
+        "T3": 52,
+        "T4": 66,
+        "T5": 335,
+        "T5.1": 597
+      }
+    }
+  ]
+}

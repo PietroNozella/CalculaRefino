@@ -1,0 +1,613 @@
+/* ── Google Fonts — tipografia medieval ── */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Tokens de design — paleta taverna ── */
+:root {
+  /* Fundos */
+  --fundo:           #0d0b08;   /* preto pergaminho queimado */
+  --fundo-card:      #13100c;   /* madeira escura */
+  --fundo-card-alt:  #1a1510;   /* madeira média */
+  --fundo-input:     #0a0906;   /* buraco de caverna */
+
+  /* Bordas e ornamentos */
+  --borda:           #3a2e1e;   /* madeira envelhecida */
+  --borda-dourada:   #6b4f1f;   /* moldura de ouro envelhecido */
+  --borda-foco:      #c8a84b;   /* dourado Albion */
+
+  /* Texto */
+  --texto:           #e8d9b8;   /* pergaminho claro */
+  --texto-suave:     #8a7655;   /* tinta desbotada */
+  --texto-titulo:    #c8a84b;   /* dourado */
+  --texto-ouro:      #dbbe6a;   /* ouro brilhante */
+
+  /* Estados */
+  --positivo:        #5aaf7a;   /* verde floresta */
+  --positivo-bg:     rgba(90, 175, 122, 0.08);
+  --negativo:        #c0392b;   /* vermelho sangue */
+  --negativo-bg:     rgba(192, 57, 43, 0.1);
+
+  /* Efeitos */
+  --sombra-card:     0 4px 24px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0,0,0,0.5);
+  --sombra-botao:    0 2px 8px rgba(200, 168, 75, 0.25);
+  --brilho-ouro:     0 0 12px rgba(200, 168, 75, 0.15);
+
+  /* Tipografia */
+  --fonte-titulo:    'Cinzel', 'Georgia', serif;
+  --fonte-corpo:     'Crimson Text', 'Georgia', serif;
+
+  font-size: 16px;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+/* ── Body e root ── */
+body {
+  font-family: var(--fonte-corpo);
+  min-height: 100vh;
+  padding: 2.5rem 1rem 4rem;
+  /* textura sutil de pergaminho via noise CSS */
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(200, 168, 75, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(107, 79, 31, 0.06) 0%, transparent 60%);
+}
+
+#root {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── Separador ornamental (linha com losango) ── */
+.ornamento {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--borda-dourada);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 1.4rem 0 0.9rem;
+}
+
+.ornamento::before,
+.ornamento::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--borda-dourada), transparent);
+}
+
+/* ── Cabeçalho ── */
+.cabecalho {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+/* linha ornamental acima do título */
+.cabecalho::before {
+  content: '⸻ ✦ ⸻';
+  display: block;
+  color: var(--borda-dourada);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.cabecalho__brasao {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 8px rgba(200, 168, 75, 0.4));
+}
+
+.cabecalho__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--texto-titulo);
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 20px rgba(200, 168, 75, 0.3), 0 2px 4px rgba(0,0,0,0.8);
+  line-height: 1.2;
+}
+
+.cabecalho__subtitulo {
+  margin-top: 0.5rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+/* linha ornamental abaixo do subtítulo */
+.cabecalho::after {
+  content: '⸻ ✦ ⸻';
+  display: block;
+  color: var(--borda-dourada);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  margin-top: 1rem;
+  opacity: 0.7;
+}
+
+/* ── Grid principal ── */
+.conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (max-width: 680px) {
+  .conteudo {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho__titulo {
+    font-size: 1.5rem;
+  }
+}
+
+/* ── Card base — painel de madeira ── */
+.formulario,
+.resultado {
+  background: var(--fundo-card);
+  border: 1px solid var(--borda-dourada);
+  border-radius: 2px;
+  padding: 1.75rem;
+  box-shadow: var(--sombra-card);
+  position: relative;
+  /* cantos ornamentais via pseudo-elementos */
+}
+
+/* canto superior esquerdo */
+.formulario::before,
+.resultado::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--texto-titulo);
+  border-left: 2px solid var(--texto-titulo);
+}
+
+/* canto inferior direito */
+.formulario::after,
+.resultado::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 2px solid var(--texto-titulo);
+  border-right: 2px solid var(--texto-titulo);
+}
+
+/* ── Títulos de seção dos cards ── */
+.formulario__titulo,
+.resultado__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-titulo);
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.7rem;
+  text-align: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+/* sublinhado duplo ornamental */
+.formulario__titulo::after,
+.resultado__titulo::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--borda-dourada), transparent);
+  box-shadow: 0 2px 0 rgba(107, 79, 31, 0.3);
+}
+
+/* ── Grupos de campo ── */
+.formulario__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.formulario__grupo label {
+  font-family: var(--fonte-titulo);
+  font-size: 0.68rem;
+  color: var(--texto-suave);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.formulario__grupo input,
+.formulario__grupo select {
+  background: var(--fundo-input);
+  border: 1px solid var(--borda);
+  border-radius: 1px;
+  color: var(--texto);
+  padding: 0.55rem 0.8rem;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  /* remove seta padrão do número no Firefox */
+  -moz-appearance: textfield;
+}
+
+/* remove setas padrão nos inputs number (Chrome/Safari) */
+.formulario__grupo input[type=number]::-webkit-inner-spin-button,
+.formulario__grupo input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.formulario__grupo input:focus,
+.formulario__grupo select:focus {
+  outline: none;
+  border-color: var(--borda-foco);
+  box-shadow: 0 0 0 2px rgba(200, 168, 75, 0.1), var(--brilho-ouro);
+}
+
+.formulario__grupo input::placeholder {
+  color: var(--borda-dourada);
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.formulario__grupo select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b4f1f'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+}
+
+.formulario__grupo select option {
+  background: var(--fundo-card);
+  color: var(--texto);
+}
+
+/* linha com dois campos lado a lado */
+.formulario__linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.formulario__dica {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+/* ── Divisor de seção (substituído pelo ornamento, mas mantido por compatibilidade) ── */
+.formulario__divisor {
+  font-family: var(--fonte-titulo);
+  font-size: 0.65rem;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 1.4rem 0 0.9rem;
+  text-align: center;
+  position: relative;
+}
+
+.formulario__divisor::before,
+.formulario__divisor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 28%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--borda-dourada));
+}
+
+.formulario__divisor::before {
+  left: 0;
+  background: linear-gradient(to right, transparent, var(--borda-dourada));
+}
+
+.formulario__divisor::after {
+  right: 0;
+  background: linear-gradient(to left, transparent, var(--borda-dourada));
+}
+
+/* ── Mensagem de erro ── */
+.formulario__erro {
+  background: var(--negativo-bg);
+  border: 1px solid var(--negativo);
+  border-left: 3px solid var(--negativo);
+  color: #e8826e;
+  font-size: 0.9rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ── Botão principal ── */
+.formulario__botao {
+  width: 100%;
+  background: linear-gradient(180deg, #c8a84b 0%, #a8882b 100%);
+  color: #0d0b08;
+  border: 1px solid #8a6820;
+  border-radius: 1px;
+  padding: 0.75rem 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.75rem;
+  box-shadow: var(--sombra-botao), inset 0 1px 0 rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.formulario__botao:hover {
+  background: linear-gradient(180deg, #dbbe6a 0%, #c8a84b 100%);
+  box-shadow: 0 4px 16px rgba(200, 168, 75, 0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+  transform: translateY(-1px);
+}
+
+.formulario__botao:active {
+  transform: translateY(0);
+  box-shadow: var(--sombra-botao);
+}
+
+/* ── Resultado — seções ── */
+.resultado__secao {
+  margin-bottom: 1.25rem;
+}
+
+.resultado__secao:last-child {
+  margin-bottom: 0;
+}
+
+.resultado__secao-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 0.65rem;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--borda);
+  text-align: center;
+}
+
+/* ── Linhas de resultado ── */
+.resultado__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.42rem 0.5rem;
+  font-size: 0.97rem;
+  border-bottom: 1px solid rgba(58, 46, 30, 0.4);
+  transition: background 0.15s;
+}
+
+.resultado__linha:hover {
+  background: rgba(200, 168, 75, 0.03);
+}
+
+.resultado__linha:last-child {
+  border-bottom: none;
+}
+
+/* linha com destaque — lucro total */
+.resultado__linha--destaque {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-family: var(--fonte-titulo);
+  color: var(--positivo);
+  padding: 0.65rem 0.5rem;
+  background: var(--positivo-bg);
+  border-radius: 1px;
+  border-bottom: none !important;
+  letter-spacing: 0.02em;
+}
+
+.resultado__linha--destaque.resultado__linha--negativo {
+  color: var(--negativo);
+  background: var(--negativo-bg);
+}
+
+.resultado__linha--negativo .resultado__valor {
+  color: var(--negativo);
+}
+
+.resultado__rotulo {
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+.resultado__dica {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  opacity: 0.6;
+  margin-left: 0.3rem;
+}
+
+.resultado__valor {
+  font-weight: 600;
+  color: var(--texto);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Badge de lucro/prejuízo no título ── */
+.resultado__badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-family: var(--fonte-titulo);
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1px;
+  margin-left: 0.6rem;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+.resultado__badge--positivo {
+  background: var(--positivo-bg);
+  color: var(--positivo);
+  border: 1px solid rgba(90, 175, 122, 0.25);
+}
+
+.resultado__badge--negativo {
+  background: var(--negativo-bg);
+  color: var(--negativo);
+  border: 1px solid rgba(192, 57, 43, 0.25);
+}
+
+/* ── Estado vazio ── */
+.resultado-vazio {
+  background: var(--fundo-card);
+  border: 1px solid var(--borda-dourada);
+  border-radius: 2px;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-style: italic;
+  box-shadow: var(--sombra-card);
+  position: relative;
+}
+
+/* cantos também no estado vazio */
+.resultado-vazio::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--texto-titulo);
+  border-left: 2px solid var(--texto-titulo);
+}
+
+.resultado-vazio::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 2px solid var(--texto-titulo);
+  border-right: 2px solid var(--texto-titulo);
+}
+
+.resultado-vazio__icone {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+  opacity: 0.35;
+  filter: grayscale(0.3);
+}
+
+.resultado-vazio__texto {
+  line-height: 1.6;
+}
+
+.resultado-vazio__texto strong {
+  color: var(--texto-titulo);
+  font-family: var(--fonte-titulo);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* ── Rodapé ── */
+.rodape {
+  text-align: center;
+  margin-top: 3rem;
+  color: var(--borda-dourada);
+  font-size: 0.78rem;
+  font-style: italic;
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+}
+
+.formulario__texto-apoio {
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.formulario__texto-apoio--muted {
+  font-style: italic;
+}
+
+.formulario__lista-tiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.resultado__etapas {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.resultado__etapa {
+  background: var(--fundo-card-alt);
+  border: 1px solid rgba(107, 79, 31, 0.55);
+  padding: 0.9rem;
+}
+
+.resultado__etapa-topo,
+.resultado__etapa-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.resultado__etapa-topo {
+  color: var(--texto-titulo);
+  font-family: var(--fonte-titulo);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(107, 79, 31, 0.4);
+}
+
+.resultado__etapa-linha {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 0.2rem 0;
+}
+
+@media (max-width: 680px) {
+  .formulario__lista-tiers {
+    grid-template-columns: 1fr;
+  }
+
+  .resultado__etapa-topo,
+  .resultado__etapa-linha {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
