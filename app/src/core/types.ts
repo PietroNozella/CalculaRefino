@@ -4,6 +4,13 @@ export type ChainRawPrices = Partial<Record<Tier, number>>;
 
 export type ChainIntermediateRefinedPrices = Partial<Record<Tier, number>>;
 
+export interface RefiningRecipe {
+  tier: Tier;
+  previousRefinedTier: Tier | null;
+  previousRefinedAmount: number;
+  currentRawAmount: number;
+}
+
 export interface ChainRefiningInput {
   targetTier: Tier;
   quantity: number;
@@ -16,28 +23,29 @@ export interface ChainRefiningInput {
 
 export interface TierCostBreakdown {
   tier: Tier;
-  rawNeeded: number;
-  rawReturned: number;
-  netRawUsed: number;
-  rawUnitPrice: number;
-  rawCost: number;
+  recipe: RefiningRecipe;
   previousRefinedTier: Tier | null;
+  previousRefinedQuantity: number;
   previousRefinedUnitPrice: number;
   previousRefinedCost: number;
-  totalTierCost: number;
+  rawQuantity: number;
+  rawUnitPrice: number;
+  rawCost: number;
+  grossTierCost: number;
+  returnedValue: number;
+  netTierCost: number;
 }
 
 export interface ChainRefiningResult {
   targetTier: Tier;
   quantity: number;
   breakdown: TierCostBreakdown[];
-  totalRawCost: number;
-  totalIntermediateRefinedCost: number;
+  grossMaterialCost: number;
+  returnedResourceValue: number;
   totalCost: number;
   grossRevenue: number;
   netRevenue: number;
   profit: number;
-  profitPerRefined: number;
   profitMargin: number;
   breakEvenPrice: number;
 }

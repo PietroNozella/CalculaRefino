@@ -1,10 +1,11 @@
 import type {
   ChainRefiningInput,
   ChainRefiningResult,
+  RefiningRecipe,
   Tier,
   TierCostBreakdown,
 } from './types';
-import { RAW_PER_REFINED, VALID_TIERS } from './constants';
+import { REFINING_RECIPES, VALID_TIERS } from './constants';
 
 function validateChainRefiningInput(input: ChainRefiningInput): void {
   if (!VALID_TIERS.includes(input.targetTier)) {
@@ -69,33 +70,39 @@ function calcBreakEvenPrice(totalCost: number, quantity: number, marketTaxRate: 
   return totalCost / (quantity * (1 - marketTaxRate));
 }
 
-function buildTierCostBreakdown(
-  input: ChainRefiningInput,
-  tier: Tier,
-): TierCostBreakdown {
-  const rawUnitPrice = input.rawPrices[tier] as number;
-  const rawNeeded = RAW_PER_REFINED[tier] * input.quantity;
-  const rawReturned = rawNeeded * input.cityReturnRate;
-  const netRawUsed = rawNeeded - rawReturned;
-  const rawCost = netRawUsed * rawUnitPrice;
+function getRefiningRecipe(tier: Tier): RefiningRecipe {
+  return REFINING_RECIPES[tier];
+}
 
-  const previousRefinedTier = tier === 2 ? null : ((tier - 1) as Tier);
+function buildTierCostBreakdown(input: ChainRefiningInput, tier: Tier): TierCostBreakdown {
+  const recipe = getRefiningRecipe(tier);
+  const previousRefinedTier = recipe.previousRefinedTier;
+  const previousRefinedQuantity = recipe.previousRefinedAmount * input.quantity;
+  const rawQuantity = recipe.currentRawAmount * input.quantity;
   const previousRefinedUnitPrice =
-    previousRefinedTier === null ? 0 : (input.intermediateRefinedPrices[previousRefinedTier] as number);
-  const previousRefinedCost = input.quantity * previousRefinedUnitPrice;
-  const totalTierCost = rawCost + previousRefinedCost;
+    previousRefinedTier === null
+      ? 0
+      : (input.intermediateRefinedPrices[previousRefinedTier] as number);
+  const rawUnitPrice = input.rawPrices[tier] as number;
+  const previousRefinedCost = previousRefinedQuantity * previousRefinedUnitPrice;
+  const rawCost = rawQuantity * rawUnitPrice;
+  const grossTierCost = previousRefinedCost + rawCost;
+  const returnedValue = grossTierCost * input.cityReturnRate;
+  const netTierCost = grossTierCost - returnedValue;
 
   return {
     tier,
-    rawNeeded,
-    rawReturned,
-    netRawUsed,
-    rawUnitPrice,
-    rawCost,
+    recipe,
     previousRefinedTier,
+    previousRefinedQuantity,
     previousRefinedUnitPrice,
     previousRefinedCost,
-    totalTierCost,
+    rawQuantity,
+    rawUnitPrice,
+    rawCost,
+    grossTierCost,
+    returnedValue,
+    netTierCost,
   };
 }
 
@@ -108,19 +115,15 @@ export function calculateChainRefiningProfit(input: ChainRefiningInput): ChainRe
     breakdown.push(buildTierCostBreakdown(input, tier as Tier));
   }
 
-  const totalRawCost = breakdown.reduce((total, item) => total + item.rawCost, 0);
-  const totalIntermediateRefinedCost = breakdown.reduce(
-    (total, item) => total + item.previousRefinedCost,
-    0,
-  );
-  const totalCost = totalRawCost + totalIntermediateRefinedCost;
+  const grossMaterialCost = breakdown.reduce((total, item) => total + item.grossTierCost, 0);
+  const returnedResourceValue = breakdown.reduce((total, item) => total + item.returnedValue, 0);
+  const totalCost = grossMaterialCost - returnedResourceValue;
   const { grossRevenue, netRevenue } = calcRevenue(
     input.quantity,
     input.finalRefinedPrice,
     input.marketTaxRate,
   );
   const profit = netRevenue - totalCost;
-  const profitPerRefined = profit / input.quantity;
   const profitMargin = calcProfitMargin(profit, netRevenue);
   const breakEvenPrice = calcBreakEvenPrice(totalCost, input.quantity, input.marketTaxRate);
 
@@ -128,13 +131,12 @@ export function calculateChainRefiningProfit(input: ChainRefiningInput): ChainRe
     targetTier: input.targetTier,
     quantity: input.quantity,
     breakdown,
-    totalRawCost,
-    totalIntermediateRefinedCost,
+    grossMaterialCost,
+    returnedResourceValue,
     totalCost,
     grossRevenue,
     netRevenue,
     profit,
-    profitPerRefined,
     profitMargin,
     breakEvenPrice,
   };

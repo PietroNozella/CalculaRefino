@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/types.ts",
+    "src/constants.ts",
+    "src/calculator.ts",
+    "src/example.ts",
+    "src/refining.domain.test.ts"
+  ]
+}

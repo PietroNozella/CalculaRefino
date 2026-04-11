@@ -4,6 +4,7 @@ import { ResultadoRefino } from './components/ResultadoRefino';
 import { calculateChainRefiningProfit } from './core/calculator';
 import type { ChainRefiningInput, ChainRefiningResult } from './core/types';
 import './index.css';
+import './App.css';
 
 export default function App() {
   const [resultado, setResultado] = useState<ChainRefiningResult | null>(null);
@@ -26,7 +27,7 @@ export default function App() {
         <span className="cabecalho__brasao">A</span>
         <h1 className="cabecalho__titulo">Calculadora de Refino</h1>
         <p className="cabecalho__subtitulo">
-          Cadeia completa de Albion Online com brutos, refinados intermediarios e venda final.
+          Veja rapido se o refino esta valendo a pena sem poluir a tela com detalhes tecnicos.
         </p>
       </header>
 
@@ -39,16 +40,16 @@ export default function App() {
           <div className="resultado-vazio">
             <span className="resultado-vazio__icone">+</span>
             <p className="resultado-vazio__texto">
-              Preencha os brutos por tier, os refinados intermediarios e o preco final de venda.
+              Preencha os precos de mercado e a configuracao do refino.
               <br />
-              O resultado vai mostrar exatamente de onde veio cada parcela do custo.
+              O resultado mostra apenas o que importa para decidir o lucro.
             </p>
           </div>
         )}
       </main>
 
       <footer className="rodape">
-        Quanto mais fiel a cadeia, mais confiavel o lucro final.
+        Preco certo de entrada, decisao melhor de venda.
       </footer>
     </>
   );

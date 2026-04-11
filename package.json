@@ -2,6 +2,7 @@
   "name": "albion-refining-calculator",
   "version": "1.0.0",
   "scripts": {
+    "build": "npm --prefix app run build",
     "example": "ts-node --project tsconfig.node.json src/example.ts",
     "test": "vitest run",
     "test:watch": "vitest"
